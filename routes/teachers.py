@@ -72,7 +72,7 @@ def list_teachers(active_only: bool = True):
             cur.execute("""
                 SELECT id, enterprise_id, telegram_id, first_name, last_name,
                        email, subject_primary, subject_secondary,
-                       employment_type, date_joined, is_active
+                       employment_type, date_joined, is_active, staff_type
                 FROM   teachers
                 WHERE  is_active = TRUE
                 ORDER  BY last_name, first_name
@@ -81,7 +81,7 @@ def list_teachers(active_only: bool = True):
             cur.execute("""
                 SELECT id, enterprise_id, telegram_id, first_name, last_name,
                        email, subject_primary, subject_secondary,
-                       employment_type, date_joined, is_active
+                       employment_type, date_joined, is_active, staff_type
                 FROM   teachers
                 ORDER  BY last_name, first_name
             """)
@@ -100,7 +100,8 @@ def get_me(telegram_id: int):
                 id, enterprise_id, telegram_id,
                 first_name, last_name, email,
                 subject_primary, subject_secondary,
-                employment_type, date_joined, is_active
+                employment_type, date_joined, is_active,
+                staff_type
             FROM   teachers
             WHERE  telegram_id = %s
             AND    is_active   = TRUE
